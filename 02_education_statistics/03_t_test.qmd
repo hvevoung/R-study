@@ -1,0 +1,30 @@
+---
+title: "t_tests on Simulated Reading Scores"
+author: Hyeyoung
+date: 2026-11-22
+format: gfm
+---
+
+## Load data
+
+The data are simulated reading fluency scores of 12 students.
+All values are made up for practice.
+
+```{r}
+#load tidyverse
+library(tidyverse)
+
+#read the cleaned data from the data folder (one folder up)
+scores <- read_csv("../data/reading_scores_clean.csv")
+```
+
+## Paired t-test: pre-test vs post-test
+
+```{r}
+#paired t-test: compare post-test and pre-test scores of the same students
+t.test(scores$post_score, scores$pre_score, paired=TRUE)
+```
+
+## Interpretation 
+
+A paired t-test was conducted on the 10 students who had post-test scores. On average, the post-test scores were 5 points higher than the pre-test scores, and this difference was statistically significant, t(9)=6.46, p<.001. Therefore, the null hypothesis was rejected. However, because the scores of students who did not receive additional support also increased, the possibility of a practice effect or natural improvement ove rtime cannot be ruled out. 
