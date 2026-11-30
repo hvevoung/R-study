@@ -1,0 +1,47 @@
+---
+title: "One-way ANOVA on Simulated Reading Scores"
+author: Hyeyoung
+date: 2026-12-01
+format: gfm
+---
+
+## Load data
+
+The data are simulated reading fluency scores of 12 students. All values are made up for practice
+
+```{r}
+# load tidyverse
+library(tidyverse)
+
+# read the cleaned data from the data folder (one folder up)
+scores <- read_csv("../data/reading_scores_clean.csv")
+```
+## Pre-test scores by grade
+
+```{r}
+# mean and spread of pre-test scores in each grade
+scores |>
+  group_by(grade) |>
+  summarise(
+    n=n(),
+    mean_pre = mean(pre_score),
+    sd_pre = sd(pre_score)
+  )
+```
+
+## One-way ANOVA
+
+```{r}
+# turn grade into gorups (a foactor), not numbers
+scores <- scores |> mutate(grade = factor(grade))
+
+# one-way ANOVA: does the eman pre-test score differ by grade?
+anova_resullt <-aov(pre_score ~ grade, data = scores)
+
+# show the ANOVA table
+summary(anova_resullt)
+```
+
+## Interpretation
+
+To examine whether the mean pre-test scores differed by grade, a one-way ANOVA was conducted. The mean pre-test scores were 36.5 for grade 3, 39.5 for grade 4, and 43 for grade 5. However, the between-grade variation was much smaller than the within-grade variation, and the difference was not statistically significant, F(2, 9) = 0.20, p = .822. Therefore, the null hypothesis could not be rejected, and there is no evidence that the mean pre-test scores differ by grade. These results should be interpreted with caution, because each grade had only four students and students with and without support were mixed within each grade.
