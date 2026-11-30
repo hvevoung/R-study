@@ -68,6 +68,22 @@ t.test(scores$post_score, scores$pre_score, paired=TRUE)
     mean difference 
                   5 
 
+``` r
+# independent t-test: compare gains between students with and without support
+t.test(gain ~ gets_support, data = scores)
+```
+
+        Welch Two Sample t-test
+
+    data:  gain by gets_support
+    t = -11.569, df = 7.9816, p-value = 2.885e-06
+    alternative hypothesis: true difference in means between group FALSE and group TRUE is not equal to 0
+    95 percent confidence interval:
+     -5.497251 -3.669416
+    sample estimates:
+    mean in group FALSE  mean in group TRUE 
+               3.166667            7.750000 
+
 ## Interpretation
 
 A paired t-test was conducted on the 10 students who had post-test
@@ -77,3 +93,13 @@ t(9)=6.46, p\<.001. Therefore, the null hypothesis was rejected.
 However, because the scores of students who did not receive additional
 support also increased, the possibility of a practice effect or natural
 improvement ove rtime cannot be ruled out.
+
+A Welch two-sample t-test was conducted to compare gains between
+students with and without additional support. The mean gain was 7.75
+points for the support group (n=4) and 3.17 points for the non-support
+group (n=6), and the gain of the support gorup was statistically
+significantly larger, t(7.98) = 11.57, p \< 0.001. However, this result
+alone cannot show that the additional support was effective, because the
+support group started with much lower pre-test scores and had more room
+to improve, students were not randomly assigned to the groups, and the
+support group was small with two missing values.
