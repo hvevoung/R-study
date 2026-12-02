@@ -1,0 +1,42 @@
+---
+title: "Correlation and Regression on Simulated Reading Scores"
+author: Hyeyoung
+date: 2026-12-02
+format: gfm
+---
+
+## Load data
+
+The data are simulated reading fluency scores of 12 students. All values are made up for practice. 
+
+```{r}
+# load tidyverse
+library(tidyverse)
+
+#read the cleaned data from the data folder (one folder up)
+scores <- read_csv("../data/reading_scores_clean.csv")
+```
+
+## Correlation between pre-test and post-test scores
+
+```{r}
+# correlation test between pre-test and post-test scores
+cor.test(scores$pre_score, scores$post_score)
+```
+
+## Scatter plot
+
+```{r}
+ggplot(scores, aes(x = pre_score, y = post_score)) + geom_point() + geom_smooth(method = 'lm', se = TRUE) + labs(title = "Pre-test and post-test reading scores", x= "Pre-test score", y ="Post-test score")
+```
+
+## Simple Linear Regression
+
+```{r}
+# simple linear regression: predict post-test scores from pre-test scores 
+model <-  lm(post_score ~ pre_score, data = scores)
+
+# show the regression results
+summary(model)
+```
+
